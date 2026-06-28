@@ -2,8 +2,8 @@
 
 Publish packages to the Arch User Repository (AUR) during semantic-release.
 
-Generates a `PKGBUILD` from a template in the `prepare` step, then dispatches a
-GitHub workflow to push to AUR via SSH in the `publish` step.
+Generates a `PKGBUILD` from a template in the `prepare` step, then pushes it
+directly to the AUR via SSH in the `publish` step.
 
 ## Usage
 
@@ -61,6 +61,6 @@ package() {
 ## Requirements
 
 - `GH_TOKEN` or `GITHUB_TOKEN` environment variable set
-- `AUR_DISPATCH_REPO` env var (optional, defaults to `vmvarela/aur-packages`)
+- `AUR_SSH_KEY` environment variable — SSH private key with push access to the AUR package
 - `semantic-release` ^24
 - Node >= 24
