@@ -1,6 +1,6 @@
 {
   "name": "@vmvarela/semantic-release-aur",
-  "version": "0.0.0-development",
+  "version": "0.1.1",
   "description": "Publish packages to Arch User Repository (AUR) during semantic-release",
   "type": "module",
   "main": "dist/index.js",
