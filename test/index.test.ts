@@ -19,13 +19,18 @@ describe('aur', () => {
     await expect(verifyConditions(validConfig, baseContext)).rejects.toThrow(/GH_TOKEN/);
   });
 
-  it('accepts GH_TOKEN via context.env', async () => {
+  it('rejects missing AUR_SSH_KEY', async () => {
     const ctx = { ...baseContext, env: { GH_TOKEN: 'test' } };
+    await expect(verifyConditions(validConfig, ctx)).rejects.toThrow(/AUR_SSH_KEY/);
+  });
+
+  it('accepts GH_TOKEN and AUR_SSH_KEY via context.env', async () => {
+    const ctx = { ...baseContext, env: { GH_TOKEN: 'test', AUR_SSH_KEY: 'test-key' } };
     await expect(verifyConditions(validConfig, ctx)).resolves.toBeUndefined();
   });
 
-  it('accepts GITHUB_TOKEN via context.env', async () => {
-    const ctx = { ...baseContext, env: { GITHUB_TOKEN: 'test' } };
+  it('accepts GITHUB_TOKEN and AUR_SSH_KEY via context.env', async () => {
+    const ctx = { ...baseContext, env: { GITHUB_TOKEN: 'test', AUR_SSH_KEY: 'test-key' } };
     await expect(verifyConditions(validConfig, ctx)).resolves.toBeUndefined();
   });
 
